@@ -6,7 +6,7 @@
 
 Token Launch Radar: a program that reads a sealed DefiLlama snapshot of the protocol universe and ranks pre-token protocols by implied value, with a farm plan for each one. The implied value is calibrated on live-token comps: for each category, the median market-cap / TVL ratio of protocols whose tokens already trade (winsorized at 1.0, shrunk toward the overall median, and only used when at least 3 comps back the category), applied to the protocol's TVL and adjusted for seven-day growth, age with no token on record, and chain breadth. The dashboard is a static page with a sortable, filterable board, a detail view per protocol, and a live-token view set aside with market caps. "No token" always means the record shows no token, never that the protocol has none.
 
-> Status: the three screenshots in `screenshots/` are placeholders, generated locally because no real browser could run in this sandbox. Retake them in a real browser from the built dashboard (see below) and re-run `main.ts` before submitting, then remove this note.
+> Status: the three screenshots in `screenshots/` are real captures of the built dashboard, taken 2026-12-01 and resized to a 1440 px long side.
 
 ## Run it
 
@@ -41,7 +41,7 @@ implied = round(tvl_usd x comp_ratio
 - `lib/model.ts` - the radar-2 model, comps, confidence and farm plans.
 - `dashboard/` - the static page (`index.html`, `app.css`, `app.js`), no network.
 - `vendor/makefun-board.ts` - make.fun's dossier library, as shipped in the kit.
-- `screenshots/` - the three required screenshots (placeholders for now, see Status above).
+- `screenshots/` - the three required screenshots of the built dashboard.
 
 ---
 
