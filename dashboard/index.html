@@ -7,8 +7,64 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="topbar">
+  <span class="brand"><span class="dot" aria-hidden="true"></span>Token Radar</span>
+  <span class="headmeta" id="headMeta"></span>
+</header>
+<main>
+  <section class="intro">
+    <div class="intro-text">
+      <h1 id="pageTitle"></h1>
+      <p id="introText"></p>
+    </div>
+    <aside class="stats" id="stats" aria-label="Board statistics"></aside>
+  </section>
+
+  <section class="controls">
+    <label class="field">Search
+      <input id="q" type="search" placeholder="Search name, category or chain" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="cat"></select>
+    </label>
+    <label class="field">Chain
+      <select id="chain"></select>
+    </label>
+    <div class="scope" role="group" aria-label="Scope">
+      <button type="button" data-scope="watchlist">Watchlist only</button>
+      <button type="button" data-scope="pretoken" class="on">Pre-token</button>
+      <button type="button" data-scope="live">Live token</button>
+    </div>
+    <span class="count" id="count"></span>
+  </section>
+
+  <div class="tablewrap">
+    <p class="caption" id="caption"></p>
+    <table>
+      <thead>
+        <tr>
+          <th><button type="button" class="sort" data-sort="rank">Rank <span class="arrow" id="arrowRank"></span></button></th>
+          <th>Protocol</th>
+          <th>TVL</th>
+          <th>7d</th>
+          <th>Age</th>
+          <th>Comp x</th>
+          <th>Confidence</th>
+          <th><button type="button" class="sort" data-sort="value">Implied value <span class="arrow" id="arrowValue"></span></button></th>
+          <th>Token</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="detail" id="detail" hidden aria-label="Protocol detail">
+  <button type="button" class="close" id="closeDetail">Close</button>
+  <div id="detailBody"></div>
+</aside>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
